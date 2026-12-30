@@ -26,6 +26,19 @@ options as `git_option`, and match the selected command through
 from a plain Bash command without first tokenizing and interpreting the command
 text themselves.
 
+## Usages
+
+- **[kilo-git-rules](https://github.com/gratex/git-normalizer-kilocode-plugin)** —
+  a Kilo Code permission plugin that vendors this grammar's
+  `tree-sitter-bash.wasm` to canonicalize git commands before matching
+  `permission.bash` deny rules: the `git_command` node and its `subcommand`
+  field turn `git -C <dir> push`, `command git commit`, and
+  `git --color=always commit` into `git push` / `git commit`, so a single
+  exact deny rule catches every variant while non-git commands pass through.
+- Anything needing **structural git-aware Bash parsing** — linting, policy
+  checks, or editors that must tell `git push` apart from generic command
+  arguments without re-tokenizing the command text themselves.
+
 ## Fork status and additions
 
 This repository (`gratex/tree-sitter-bash`) is a fork of
@@ -35,7 +48,7 @@ where the Git extension originated, itself a fork of
 Gratex maintains this fork as the distribution home of the `git-extended`
 grammar — the vendored parser behind the
 [kilo-git-rules](https://github.com/gratex/git-normalizer-kilocode-plugin)
-plugin's command canonicalization (roo-common issue #82).
+plugin's command canonicalization.
 
 The Git extension is implemented in `grammars/git/` and integrated with the
 existing Bash grammar. It adds:
