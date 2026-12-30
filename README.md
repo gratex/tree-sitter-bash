@@ -28,7 +28,15 @@ text themselves.
 
 ## Fork status and additions
 
-This project is based on [tree-sitter/tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash).
+This repository (`gratex/tree-sitter-bash`) is a fork of
+[kristianrusnak/tree-sitter-bash](https://github.com/kristianrusnak/tree-sitter-bash),
+where the Git extension originated, itself a fork of
+[tree-sitter/tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash).
+Gratex maintains this fork as the distribution home of the `git-extended`
+grammar — the vendored parser behind the
+[kilo-git-rules](https://github.com/gratex/git-normalizer-kilocode-plugin)
+plugin's command canonicalization (roo-common issue #82).
+
 The Git extension is implemented in `grammars/git/` and integrated with the
 existing Bash grammar. It adds:
 
@@ -148,7 +156,8 @@ grammar intentionally classifies `--set-upstream` as a flag and `origin` and
 
 ## Installation
 
-The Git-aware grammar is available on the `git-extended` branch of this fork.
+The Git-aware grammar is available on the `git-extended` branch of this
+repository (`gratex/tree-sitter-bash`).
 It is not the standard published `tree-sitter-bash` package version. Install
 from this repository branch when you need the Git-specific nodes.
 
@@ -157,12 +166,12 @@ from this repository branch when you need the Git-specific nodes.
 Install the grammar and Tree-sitter runtime in your project:
 
 ```sh
-npm install git+https://github.com/kristianrusnak/tree-sitter-bash.git#git-extended tree-sitter@^0.25
+npm install git+https://github.com/gratex/tree-sitter-bash.git#git-extended tree-sitter@^0.25
 ```
 
 ```javascript
 const Parser = require("tree-sitter");
-const Bash = require("@kilocode/tree-sitter-bash-git");
+const Bash = require("@gratex/tree-sitter-bash-git");
 
 const parser = new Parser();
 parser.setLanguage(Bash);
@@ -175,7 +184,7 @@ console.log(tree.rootNode.toString());
 Install the fork from its branch, then use the Python binding:
 
 ```sh
-python -m pip install "git+https://github.com/kristianrusnak/tree-sitter-bash.git@git-extended" "tree-sitter~=0.24"
+python -m pip install "git+https://github.com/gratex/tree-sitter-bash.git@git-extended" "tree-sitter~=0.24"
 ```
 
 ```python
@@ -194,7 +203,7 @@ Add the branch as a Git dependency alongside `tree-sitter`:
 ```toml
 [dependencies]
 tree-sitter = "0.25"
-tree-sitter-bash = { git = "https://github.com/kristianrusnak/tree-sitter-bash", branch = "git-extended" }
+tree-sitter-bash = { git = "https://github.com/gratex/tree-sitter-bash", branch = "git-extended" }
 ```
 
 ```rust
@@ -215,7 +224,7 @@ fn main() {
 Clone the extension branch and install its Node.js dependencies:
 
 ```sh
-git clone --branch git-extended https://github.com/kristianrusnak/tree-sitter-bash.git
+git clone --branch git-extended https://github.com/gratex/tree-sitter-bash.git
 cd tree-sitter-bash
 npm install
 ```
@@ -242,7 +251,7 @@ npm run lint
 
 [MIT](LICENSE)
 
-<!-- Generated/modified by AI Kilo Code 7.8.18-gratex-027, used model gti-litellm/azure/gpt-6-luna. -->
+<!-- Generated/modified by AI Kilo Code 7.8.40-gratex-029, used model gti-litellm/mimo-2.6-flash -->
 
 [discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
 [matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix

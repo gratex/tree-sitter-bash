@@ -1,8 +1,8 @@
 {
-  "name": "@kilocode/tree-sitter-bash-git",
+  "name": "@gratex/tree-sitter-bash-git",
   "version": "0.25.2",
-  "description": "Bash grammar for tree-sitter",
-  "repository": "https://github.com/tree-sitter/tree-sitter-bash",
+  "description": "Bash grammar for tree-sitter, extended with structured Git command nodes (git-extended branch)",
+  "repository": "https://github.com/gratex/tree-sitter-bash",
   "license": "MIT",
   "author": {
     "name": "Max Brunsfeld",
